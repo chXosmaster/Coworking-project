@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Мои бронирования{% endblock %}
+{% block content %}
+<h2>Мои бронирования</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th><th>Комната ID</th><th>Начало</th><th>Конец</th><th>Статус</th>
+    </tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.meeting_room_id }}</td>
+        <td>{{ b.start_time }}</td>
+        <td>{{ b.end_time }}</td>
+        <td>{{ b.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

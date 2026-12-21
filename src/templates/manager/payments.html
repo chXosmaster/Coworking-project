@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Платежи{% endblock %}
+{% block content %}
+<h2>Платежи и начисления</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th><th>Компания ID</th><th>Начало</th><th>Конец</th><th>Услуга</th><th>Сумма (руб.)</th><th>Страниц</th>
+    </tr>
+    {% for p in payments %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.company_id }}</td>
+        <td>{{ p.period_start }}</td>
+        <td>{{ p.period_end }}</td>
+        <td>{{ p.service_type }}</td>
+        <td>{{ p.amount_rub }}</td>
+        <td>{{ p.pages_printed }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

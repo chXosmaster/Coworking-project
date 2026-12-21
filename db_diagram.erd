@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram version="1" name="db_diagram">
+	<entities>
+		<data-source id="sqlite_jdbc-1a22cb22c73-46e96084a729d926">
+			<entity id="1" name="access_logs" fq-name="access_logs"/>
+			<entity id="2" name="billing" fq-name="billing"/>
+			<entity id="3" name="buildings" fq-name="buildings"/>
+			<entity id="4" name="companies" fq-name="companies"/>
+			<entity id="5" name="contracts" fq-name="contracts"/>
+			<entity id="6" name="employee_certs" fq-name="employee_certs"/>
+			<entity id="7" name="employees" fq-name="employees"/>
+			<entity id="8" name="guests" fq-name="guests"/>
+			<entity id="9" name="helpdesk_tickets" fq-name="helpdesk_tickets"/>
+			<entity id="10" name="meeting_bookings" fq-name="meeting_bookings"/>
+			<entity id="11" name="meeting_rooms" fq-name="meeting_rooms"/>
+			<entity id="12" name="residents_individual" fq-name="residents_individual"/>
+			<entity id="13" name="roles" fq-name="roles"/>
+			<entity id="14" name="sensor_data" fq-name="sensor_data"/>
+			<entity id="15" name="spaces" fq-name="spaces"/>
+			<entity id="16" name="workspaces" fq-name="workspaces"/>
+		</data-source>
+	</entities>
+	<relations>
+		<relation name="FK_access_logs_buildings" fq-name="access_logs.FK_access_logs_buildings" type="fk" pk-ref="3" fk-ref="1"/>
+		<relation name="FK_helpdesk_tickets_buildings" fq-name="helpdesk_tickets.FK_helpdesk_tickets_buildings" type="fk" pk-ref="3" fk-ref="9"/>
+		<relation name="FK_sensor_data_buildings" fq-name="sensor_data.FK_sensor_data_buildings" type="fk" pk-ref="3" fk-ref="14"/>
+		<relation name="FK_spaces_buildings" fq-name="spaces.FK_spaces_buildings" type="fk" pk-ref="3" fk-ref="15"/>
+		<relation name="FK_access_logs_companies_2" fq-name="access_logs.FK_access_logs_companies_2" type="fk" pk-ref="4" fk-ref="1"/>
+		<relation name="FK_billing_companies" fq-name="billing.FK_billing_companies" type="fk" pk-ref="4" fk-ref="2"/>
+		<relation name="FK_contracts_companies" fq-name="contracts.FK_contracts_companies" type="fk" pk-ref="4" fk-ref="5"/>
+		<relation name="FK_guests_companies" fq-name="guests.FK_guests_companies" type="fk" pk-ref="4" fk-ref="8"/>
+		<relation name="FK_helpdesk_tickets_companies_2" fq-name="helpdesk_tickets.FK_helpdesk_tickets_companies_2" type="fk" pk-ref="4" fk-ref="9"/>
+		<relation name="FK_meeting_bookings_companies" fq-name="meeting_bookings.FK_meeting_bookings_companies" type="fk" pk-ref="4" fk-ref="10"/>
+		<relation name="FK_sensor_data_companies_2" fq-name="sensor_data.FK_sensor_data_companies_2" type="fk" pk-ref="4" fk-ref="14"/>
+		<relation name="FK_access_logs_employees_3" fq-name="access_logs.FK_access_logs_employees_3" type="fk" pk-ref="7" fk-ref="1"/>
+		<relation name="FK_employee_certs_employees" fq-name="employee_certs.FK_employee_certs_employees" type="fk" pk-ref="7" fk-ref="6"/>
+		<relation name="FK_access_logs_guests_4" fq-name="access_logs.FK_access_logs_guests_4" type="fk" pk-ref="8" fk-ref="1"/>
+		<relation name="FK_meeting_bookings_meeting_rooms_2" fq-name="meeting_bookings.FK_meeting_bookings_meeting_rooms_2" type="fk" pk-ref="11" fk-ref="10"/>
+		<relation name="FK_access_logs_residents_individual_5" fq-name="access_logs.FK_access_logs_residents_individual_5" type="fk" pk-ref="12" fk-ref="1"/>
+		<relation name="FK_billing_residents_individual_2" fq-name="billing.FK_billing_residents_individual_2" type="fk" pk-ref="12" fk-ref="2"/>
+		<relation name="FK_contracts_residents_individual_2" fq-name="contracts.FK_contracts_residents_individual_2" type="fk" pk-ref="12" fk-ref="5"/>
+		<relation name="FK_guests_residents_individual_2" fq-name="guests.FK_guests_residents_individual_2" type="fk" pk-ref="12" fk-ref="8"/>
+		<relation name="FK_meeting_bookings_residents_individual_3" fq-name="meeting_bookings.FK_meeting_bookings_residents_individual_3" type="fk" pk-ref="12" fk-ref="10"/>
+		<relation name="FK_employees_roles" fq-name="employees.FK_employees_roles" type="fk" pk-ref="13" fk-ref="7"/>
+		<relation name="FK_contracts_spaces_3" fq-name="contracts.FK_contracts_spaces_3" type="fk" pk-ref="15" fk-ref="5"/>
+		<relation name="FK_helpdesk_tickets_spaces_3" fq-name="helpdesk_tickets.FK_helpdesk_tickets_spaces_3" type="fk" pk-ref="15" fk-ref="9"/>
+		<relation name="FK_meeting_rooms_spaces" fq-name="meeting_rooms.FK_meeting_rooms_spaces" type="fk" pk-ref="15" fk-ref="11"/>
+		<relation name="FK_sensor_data_spaces_3" fq-name="sensor_data.FK_sensor_data_spaces_3" type="fk" pk-ref="15" fk-ref="14"/>
+		<relation name="FK_workspaces_spaces" fq-name="workspaces.FK_workspaces_spaces" type="fk" pk-ref="15" fk-ref="16"/>
+	</relations>
+</diagram>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Отчеты по ТЗ{% endblock %}
+{% block content %}
+<h2>Аналитические запросы (Вариант 30)</h2>
+<div>
+    {% for i in range(1, 15) %}
+        <a href="{{ url_for('admin_reports', q=i) }}">[Запрос {{ i }}]</a>
+    {% endfor %}
+</div>
+<hr>
+<h3>{{ report_title }}</h3>
+{% if report_data %}
+<table border="1">
+    <thead>
+        <tr>
+            {% for key in report_data[0].keys() %}
+                <th>{{ key }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in report_data %}
+        <tr>
+            {% for val in row.values() %}
+                <td>{{ val if val is not none else '-' }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p>По данному запросу записей в БД пока нет.</p>
+{% endif %}
+{% endblock %}

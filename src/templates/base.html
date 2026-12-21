@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}ИС Коворкинг{% endblock %}</title>
+</head>
+<body>
+    {% include 'includes/header.html' %}
+    {% include 'includes/sidebar.html' %}
+    <hr>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <hr>
+    {% include 'includes/footer.html' %}
+</body>
+</html>

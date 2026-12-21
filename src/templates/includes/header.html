@@ -1,0 +1,10 @@
+<header>
+    <b>ИС Коворкинг</b> |
+    <a href="{{ url_for('index') }}">Главная</a> |
+    {% if session.get('user_id') %}
+        Пользователь: {{ session.get('user_fio') }} [{{ session.get('role') }}] |
+        <a href="{{ url_for('logout') }}">Выход</a>
+    {% else %}
+        <a href="{{ url_for('login') }}">Вход</a>
+    {% endif %}
+</header>

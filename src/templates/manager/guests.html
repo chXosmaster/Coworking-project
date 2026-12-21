@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Гости и СКУД{% endblock %}
+{% block content %}
+<h2>Регистрация гостя / СКУД</h2>
+{% if msg %}
+    <p><b>{{ msg }}</b></p>
+{% endif %}
+<form method="POST" action="{{ url_for('manager_guests') }}">
+    <p>ФИО гостя: <input type="text" name="fio" required></p>
+    <p>Зона:
+        <select name="zone">
+            <option value="Главный вход">Главный вход</option>
+            <option value="Зона Hot Desk">Зона Hot Desk</option>
+            <option value="Серверная / Колокация">Серверная / Колокация</option>
+        </select>
+    </p>
+    <p>Цель визита: <input type="text" name="purpose"></p>
+    <p><label><input type="checkbox" name="has_2fa" value="1"> Подтвержден 2FA</label></p>
+    <p><button type="submit">Оформить проход</button></p>
+</form>
+
+<h3>Журнал СКУД</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th><th>Гость ID</th><th>Зона</th><th>Направление</th><th>Метод</th><th>Цель</th><th>Время</th>
+    </tr>
+    {% for l in logs %}
+    <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.guest_id }}</td>
+        <td>{{ l.zone }}</td>
+        <td>{{ l.direction }}</td>
+        <td>{{ l.method }}</td>
+        <td>{{ l.purpose }}</td>
+        <td>{{ l.happened_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

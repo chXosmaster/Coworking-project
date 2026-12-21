@@ -1,0 +1,19 @@
+<nav>
+    {% if session.get('role') == 'admin' %}
+        Администратор:
+        <a href="{{ url_for('admin_users') }}">Сотрудники</a> |
+        <a href="{{ url_for('admin_roles') }}">Роли</a> |
+        <a href="{{ url_for('admin_billing') }}">Биллинг</a> |
+        <a href="{{ url_for('admin_reports') }}">Отчёты (1–14)</a>
+    {% elif session.get('role') == 'manager' %}
+        Менеджер:
+        <a href="{{ url_for('manager_bookings') }}">Бронирования</a> |
+        <a href="{{ url_for('manager_guests') }}">Гости и СКУД</a> |
+        <a href="{{ url_for('manager_payments') }}">Платежи</a>
+    {% elif session.get('user_id') %}
+        Пользователь:
+        <a href="{{ url_for('user_profile') }}">Профиль</a> |
+        <a href="{{ url_for('user_catalog') }}">Каталог мест</a> |
+        <a href="{{ url_for('user_my_bookings') }}">Мои бронирования</a>
+    {% endif %}
+</nav>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<h2>Пользователи</h2>
+<table border="1">
+    <tr><th>ID</th><th>ФИО</th><th>Логин</th><th>Email</th><th>Телефон</th><th>Роль</th><th>Активен</th></tr>
+    {% for u in users %}
+    <tr><td>{{ u.id }}</td><td>{{ u.fio }}</td><td>{{ u.login or '-' }}</td><td>{{ u.email or '-' }}</td><td>{{ u.phone or '-' }}</td><td>{{ u.role_title or '-' }}</td><td>{{ u.is_active }}</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Каталог мест{% endblock %}
+{% block content %}
+<h2>Каталог рабочих мест и переговорных</h2>
+<h3>Рабочие места</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th><th>Код</th><th>Тип</th><th>Помещение</th><th>Этаж</th><th>Активно</th>
+    </tr>
+    {% for w in workspaces %}
+    <tr>
+        <td>{{ w.id }}</td>
+        <td>{{ w.code }}</td>
+        <td>{{ w.workspace_type }}</td>
+        <td>{{ w.space_name }}</td>
+        <td>{{ w.floor }}</td>
+        <td>{{ w.is_active }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Переговорные комнаты</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th><th>Название</th><th>Вместимость</th><th>Webex</th><th>Статус</th>
+    </tr>
+    {% for r in rooms %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.capacity }}</td>
+        <td>{{ r.has_webex }}</td>
+        <td>{{ r.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

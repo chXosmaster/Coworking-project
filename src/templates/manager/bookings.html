@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Бронирования{% endblock %}
+{% block content %}
+<h2>Бронирования переговорных комнат</h2>
+<form method="POST" action="{{ url_for('manager_bookings') }}">
+    <button type="submit">Аннулировать просроченные брони (&gt;15 мин без check-in)</button>
+</form>
+<br>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th><th>Комната ID</th><th>Начало</th><th>Конец</th><th>Check-in</th><th>Статус</th>
+    </tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.meeting_room_id }}</td>
+        <td>{{ b.start_time }}</td>
+        <td>{{ b.end_time }}</td>
+        <td>{{ b.checked_in_at }}</td>
+        <td>{{ b.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

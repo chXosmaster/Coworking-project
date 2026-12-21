@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Биллинг{% endblock %}
+{% block content %}
+<h2>Биллинг</h2>
+<table border="1">
+    <tr><th>ID</th><th>Начало</th><th>Конец</th><th>Услуга</th><th>Сумма</th><th>Страниц</th></tr>
+    {% for b in billings %}
+    <tr><td>{{ b.id }}</td><td>{{ b.period_start }}</td><td>{{ b.period_end }}</td><td>{{ b.service_type }}</td><td>{{ b.amount_rub }}</td><td>{{ b.pages_printed }}</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

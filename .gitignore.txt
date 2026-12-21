@@ -1,0 +1,9 @@
+<< 'EOF' > .gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+.settings/
+.project
+.pydevproject
+EOF
